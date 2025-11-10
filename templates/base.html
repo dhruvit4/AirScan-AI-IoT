@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AirScan Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+    <header class="header">
+        <h1>AirScan Live Dashboard</h1>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+        <span>Powered by Group-7 </span>
+    </footer>
+    <!-- Floating Chat Button -->
+    <button id="chatFab" aria-label="Chatbot" style="position: fixed; right: 24px; bottom: 24px; width: 72px; height: 72px; border-radius: 50%; background: #2563eb; color: white; border: none; box-shadow: 0 8px 22px rgba(0,0,0,0.35); cursor: pointer; z-index: 1000; display:flex; align-items:center; justify-content:center; font-size: 28px;">💬</button>
+    <!-- Chat Popup -->
+    <div id="chatPopup" style="display:none; position: fixed; right: 24px; bottom: 90px; width: 320px; max-height: 60vh; background: #0b1220; color: #e5e7eb; border: 1px solid #1f2937; border-radius: 12px; box-shadow: 0 12px 28px rgba(0,0,0,0.45); z-index: 1000; overflow: hidden;">
+        <div style="padding: 10px 12px; border-bottom: 1px solid #1f2937; display:flex; align-items:center; justify-content: space-between;">
+            <div style="display:flex; align-items:center; gap:8px;">
+                <div style="width:28px; height:28px; border-radius:50%; background:#2563eb; display:flex; align-items:center; justify-content:center;">🤖</div>
+                <strong>AirScan Chatbot</strong>
+            </div>
+            <button id="chatClose" style="background: transparent; border: none; color: #9ca3af; cursor: pointer; font-size: 18px;">✕</button>
+        </div>
+        <div id="chatWindow" style="height: 260px; overflow: auto; padding: 10px;"></div>
+        <div style="display:flex; gap:8px; padding: 10px; border-top: 1px solid #1f2937;">
+            <input id="chatInput" type="text" placeholder="Ask about AQI, sensors, advice..." style="flex:1; padding:8px; border-radius:8px; border:1px solid #1f2937; background:#0b1220; color:#e5e7eb;" />
+            <button id="chatSend" style="padding:8px 12px; border-radius:8px; background:#2563eb; color:white; border:none;">Send</button>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    {% block scripts %}{% endblock %}
+    </body>
+    </html>
+
+

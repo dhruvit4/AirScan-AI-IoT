@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="cards">
+  <div class="card">
+    <div class="card-title">Temperature</div>
+    <div class="card-value"><span id="temp">--</span> °C</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Humidity</div>
+    <div class="card-value"><span id="hum">--</span> %</div>
+  </div>
+  <div class="card">
+    <div class="card-title">AQI</div>
+    <div class="card-value"><span id="aqi">--</span></div>
+    <div class="card-sub" id="quality">--</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Quality</div>
+    <div class="card-value"><span id="qualityCard">--</span></div>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="panel">
+    <h3>Recent Readings</h3>
+    <div style="margin: 8px 0;">
+      <input id="filterInput" type="text" placeholder="Search... (time, quality, numbers)" style="width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #1f2937; background: #0b1220; color: #e5e7eb;" />
+    </div>
+    <div class="table-scroll" style="max-height: 400px; overflow: auto; border: 1px solid #1f2937; border-radius: 8px;">
+      <table class="table" id="recent-table">
+        <thead>
+          <tr>
+            <th>Time (UTC)</th>
+            <th>Temp</th>
+            <th>Hum</th>
+            <th>MQ2</th>
+            <th>MQ9</th>
+            <th>MQ135</th>
+            <th>NO2</th>
+            <th>AQI</th>
+            <th>Quality</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Trends</h3>
+    <canvas id="trendChart" height="120"></canvas>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.AIRSCAN = {
+    endpoints: {
+      latest: "{{ url_for('data_latest') }}",
+      recent: "{{ url_for('data_recent') }}?limit=50",
+      chat: "{{ url_for('chat') }}"
+    }
+  };
+</script>
+<!-- AQI Warning Notification -->
+<div id="aqiWarning" style="
+  display:none;
+  position:fixed;
+  right:20px;
+  top:20px;
+  background:#b91c1c;
+  color:white;
+  padding:14px 18px;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.35);
+  z-index:2000;
+  font-weight:600;
+  font-size:15px;
+">
+  ⚠️ Warning: Poor Air Quality Detected!
+</div>
+
+{% endblock %}
+
+

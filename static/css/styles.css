@@ -1,0 +1,32 @@
+:root { --bg: #0f172a; --card: #111827; --text: #e5e7eb; --muted: #9ca3af; --accent: #22c55e; --danger: #ef4444; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji'; background: var(--bg); color: var(--text); }
+.header, .footer { padding: 16px 24px; background: #0b1220; border-bottom: 1px solid #1f2937; }
+.footer { border-top: 1px solid #1f2937; border-bottom: none; text-align: center; color: var(--muted); }
+.container { padding: 24px; max-width: 1200px; margin: 0 auto; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.card { background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid #1f2937; }
+.card-title { color: var(--muted); font-size: 14px; }
+.card-value { font-size: 28px; margin-top: 6px; }
+.card-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.panel { background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid #1f2937; overflow: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th, .table td { border-bottom: 1px solid #1f2937; padding: 8px 6px; text-align: right; }
+.table th:first-child, .table td:first-child { text-align: left; }
+.badge { padding: 2px 8px; border-radius: 999px; }
+.badge.good { background: rgba(34,197,94,0.15); color: #22c55e; }
+.badge.moderate { background: rgba(234,179,8,0.15); color: #eab308; }
+.badge.unhealthy { background: rgba(239,68,68,0.15); color: #ef4444; }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } .grid { grid-template-columns: 1fr; } }
+
+
+/* Chat bubbles (messenger style) */
+.chat-row { display: flex; margin: 6px 0; }
+.chat-row.you { justify-content: flex-end; }
+.chat-row.bot { justify-content: flex-start; }
+.chat-bubble { max-width: 85%; padding: 8px 12px; border-radius: 16px; line-height: 1.35; font-size: 14px; }
+.chat-row.you .chat-bubble { background: #2563eb; color: #ffffff; border-bottom-right-radius: 6px; }
+.chat-row.bot .chat-bubble { background: #111827; color: #e5e7eb; border: 1px solid #1f2937; border-bottom-left-radius: 6px; }
+
+

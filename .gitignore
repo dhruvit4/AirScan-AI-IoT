@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Environment & Secrets
+.env
+serviceAccountKey.json
+
+# Model & Data Files
+*.pkl
+*.csv
+
+# System files
+.vscode/
+.idea/
+*.log
