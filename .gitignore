@@ -1,16 +1,7 @@
-# Python
-__pycache__/
-*.pyc
-
-# Environment & Secrets
+# Ignore environment and secrets
+*.json
 .env
-serviceAccountKey.json
-
-# Model & Data Files
+__pycache__/
 *.pkl
 *.csv
-
-# System files
-.vscode/
-.idea/
-*.log
+*.db
